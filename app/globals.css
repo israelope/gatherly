@@ -1,26 +1,116 @@
 @import "tailwindcss";
+@plugin "tailwindcss-animate";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
-@theme inline {
+@theme {
+  /* --- 1. Fonts (This fixes your current error) --- */
+  --font-primary: var(--font-poppins);
+  --font-secondary: var(--font-caveat);
+
+  /* --- 2. Tutorial Colors --- */
+  --color-primary: #0f1017;
+  --color-accent: #e14817;
+  --color-accent-hover: #cb4419;
+  --color-secondary: #1b1c23;
+  --color-secondary-hover: #1f212d;
+  --color-tertiary: #26272e;
+  --color-tertiary-hover: #24252c;
+  --color-grey: #737373;
+
+  /* --- 3. Tutorial Assets (Background Images) --- */
+  --background-image-hero-bg1: url(/assets/hero/hero-bg1.png);
+  --background-image-hero-bg2: url(/assets/hero/hero-bg2.png);
+  --background-image-pattern: url(/assets/pattern_bg.png);
+
+  /* --- 4. Tutorial Breakpoints (Screens) --- */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1310px;
+
+  /* --- 5. Shadcn Variable Mapping --- */
+  --radius: 0.625rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* --- 6. Tutorial Container Logic --- */
+@utility container {
+  margin-inline: auto;
+  padding-inline: 15px;
+}
+
+/* --- 7. OKLCH Color Values --- */
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  /* ... keep your other .dark oklch variables ... */
+}
+
+/* --- 8. Base Styles --- */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    @apply bg-primary text-white antialiased;
+    font-family: var(--font-poppins);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* --- 9. Heading Classes --- */
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  @apply font-primary;
+}
+
+.h1 {
+  @apply text-4xl xl:text-[70px] font-bold xl:leading-[78px] uppercase;
+}
+.h2 {
+  @apply text-3xl xl:text-[44px]  leading-[120%] font-semibold;
+}
+
+.h3{
+  @apply text-[32px]  leading-[110%] font-medium;
+}
+
+.h4{
+  @apply text-lg;
+}
+
+.pretitle {
+  font-family: var(--font-primary);
+  @apply  text-4xl xl:text-[46px] leading-[110%] text-accent;
 }
